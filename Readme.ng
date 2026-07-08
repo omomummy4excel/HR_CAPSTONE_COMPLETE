@@ -1,0 +1,120 @@
+
+Data Analytics Data Cleaning and Transformation Report
+
+
+
+The initial dataset was raw, unstructured, and contained numerous errors such as duplicates, missing values, inconsistent text formatting
+and incomplete records. To prepare the dataset for analysis, several data cleaning and transformation techniques were carried out using Microsoft Excel.
+
+Data Cleaning Process
+
+1. Conversion to Table Format
+   
+   - The raw dataset was converted into an Excel Table to improve data management and facilitate the removal of duplicate records.
+
+2. Employment Column Cleaning
+   
+   - The Employment column was standardized using the TRIM and PROPER functions to remove unnecessary spaces and ensure proper capitalization.
+   - The Find and Replace (Ctrl + H) feature was used to correct misspelled and inconsistent entries.
+
+3. Performance Score
+   
+   - Blank cells in the Performance Score column were replaced with the average performance score using the AVERAGE function.
+   - Find and Replace was then used to update the blank cells with the calculated value.
+
+4. Date Column
+   
+   - The Date column presented formatting challenges. These were resolved by converting the values to proper date formats using Excel date formatting tools
+     and the Find and Replace feature where necessary.
+
+5. Department Code
+   
+   - Department codes were standardized using the TRIM and UPPER functions to remove extra spaces and convert all codes to uppercase.
+
+6. Employee Full Name
+   
+   - The First Name and Last Name columns were merged using the formula:
+      =CONCAT(FirstName," ",LastName)
+
+7. Department Lookup
+   
+   - Department names were populated from the department code using the VLOOKUP function:
+      =VLOOKUP(DeptCode,LookupRange,2,FALSE)
+
+8. Salary Replacement
+   
+   - Missing or zero salary values were replaced with the average salary of employees within the same department using the IF and AVERAGEIF functions.
+
+9. Years of Service
+   
+   - Employees' years of service were calculated using:
+      =ROUND(YEARFRAC(HireDate,TODAY()),2)
+
+10. Performance Band Classification
+    
+    - Employees were categorized into performance bands using the IFS function based on their performance scores:
+      - Needs Improvement
+      - Developing
+      - Achieving
+      - Exceeding
+      - Outstanding
+
+11. Bonus Calculation
+    
+    - Employee bonus was calculated by multiplying the salary by the bonus percentage retrieved through VLOOKUP based on the employee's performance band.
+    - Absolute cell references (using "$") were applied to the performance band lookup table to prevent the lookup range from changing when copying the formula.
+
+Conclusion
+
+The dataset was successfully transformed from a dirty and inconsistent dataset into a clean, structured, and analysisr eady dataset.
+The use of Excel functions such as TRIM, PROPER, CONCAT, VLOOKUP, AVERAGE, AVERAGEIF, YEARFRAC, ROUND, IFS, and absolute cell referencing ensured data accuracy,
+consistency, and reliability for further analysis and reporting.
+
+
+Key Findings
+1. Headcount & Salary
+Total Employees: 150
+Overall Average Salary: $77,097.29
+Average salary by department:
+Finance – $81,158.13
+Human Resources – $87,429.16
+Information Technology – $75,500.85
+Marketing – $85,943.82
+Operations – $76,787.95
+Sales – $64,934.15
+
+2. Attrition Rate by Department
+Overall Attrition Rate: 17.14%
+Departmental attrition rates:
+Finance – 17.65%
+Human Resources – 11.76%
+Information Technology – 17.65%
+Marketing – 15.79%
+Operations – 25.00%
+Sales – 13.79%
+
+Observation: Operations recorded the highest employee attrition, while Human Resources had the lowest.
+
+3. Performance by Employment Status
+Active Employees – Average Performance Score: 68
+Left Employees – Average Performance Score: 66
+
+Observation: Active employees performed slightly better on average than employees who left.
+
+4. Bonus Payout
+Projected bonus payout by performance band:
+Developing – $2,225
+Exceeding – $4,032
+Total Projected Bonus: $6,257
+
+Dashboard Features
+Interactive slicers for filtering by Department, Employment Status, Salary, and Performance Band.
+
+Pivot charts showing employee performance and attrition trends.
+KPI cards displaying Total Employees, Average Salary, and Overall Attrition Rate.
+
+Conclusion
+The HR Analytics Dashboard provides a clear overview of workforce performance and employee trends.
+It reveals that Operations has the highest attrition rate, Human Resources has the highest average salary, and active employees slightly outperform employees
+who have left.
+The dashboard offers valuable insights to support strategic HR planning, employee retention, compensation management, and organizational performance improvement.
